@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora IMC</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f3f5f7;
+        padding:40px;
+        display:flex;
+        justify-content:center;
+    }
+    .container{
+        background:white;
+        width:380px;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.15);
+    }
+    h2{
+        text-align:center;
+        margin-bottom:15px;
+        color:#333;
+    }
+    label{
+        font-weight:bold;
+    }
+    input{
+        width:100%;
+        padding:10px;
+        margin:8px 0 15px 0;
+        border-radius:8px;
+        border:1px solid #ccc;
+    }
+    button{
+        width:100%;
+        padding:10px;
+        background:#007bff;
+        border:none;
+        color:white;
+        font-size:16px;
+        border-radius:8px;
+        cursor:pointer;
+    }
+    button:hover{
+        background:#005fcc;
+    }
+    .result-box{
+        margin-top:20px;
+        padding:15px;
+        border-radius:10px;
+        background:#eef2f7;
+    }
+    .categoria{
+        font-weight:bold;
+        font-size:18px;
+        margin-top:10px;
+    }
+    .bar{
+        margin-top:15px;
+        height:20px;
+        width:100%;
+        background:#ddd;
+        border-radius:10px;
+        position:relative;
+    }
+    .indicator{
+        height:100%;
+        width:25%;
+        border-radius:10px;
+        position:absolute;
+        top:0;
+        transition:0.5s;
+    }
+    /* Colores para categorías */
+    .normal{ background:#4CAF50; }
+    .ob1{ background:#FFC107; }
+    .ob2{ background:#FF5722; }
+    .ob3{ background:#c62828; }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora de IMC</h2>
+
+    <label>Peso (kg):</label>
+    <input type="number" id="peso" step="0.1" placeholder="Ej: 70">
+
+    <label>Altura (m):</label>
+    <input type="number" id="altura" step="0.01" placeholder="Ej: 1.65">
+
+    <button onclick="calcular()">Calcular IMC</button>
+
+    <div id="resultado" class="result-box" style="display:none;">
+        <h3>Resultado:</h3>
+        <p id="formula"></p>
+        <p id="imc"></p>
+        <p class="categoria" id="interpretacion"></p>
+
+        <div class="bar">
+            <div class="indicator" id="indicador"></div>
+        </div>
+
+        <p style="font-size:14px; margin-top:10px;">
+            <b>Rangos:</b> Normal (25-29.9), Obesidad I (30-34.9), Obesidad II (35-39.9), Obesidad III (40+)
+        </p>
+    </div>
+</div>
+
+<script>
+function calcular(){
+    let peso = parseFloat(document.getElementById("peso").value);
+    let altura = parseFloat(document.getElementById("altura").value);
+
+    if(isNaN(peso) || isNaN(altura) || altura <= 0){
+        alert("Ingresá datos válidos, parce.");
+        return;
+    }
+
+    let imc = peso / (altura * altura);
+    let imcRed = imc.toFixed(2);
+
+    document.getElementById("resultado").style.display = "block";
+
+    // Fórmula dinámica
+    document.getElementById("formula").innerHTML =
+        `Fórmula: IMC = ${peso} ÷ (${altura} × ${altura})`;
+
+    document.getElementById("imc").innerHTML = 
+        `<b>Tu IMC es: ${imcRed}</b>`;
+
+    let interpretacion = "";
+    let indicador = document.getElementById("indicador");
+
+    if(imc >= 25 && imc <= 29.9){
+        interpretacion = "Peso: NO OBESO (Sobrepeso)";
+        indicador.style.left = "0%";
+        indicador.className = "indicator normal";
+    }
+    else if(imc >= 30 && imc <= 34.9){
+        interpretacion = "Obesidad Grado 1";
+        indicador.style.left = "25%";
+        indicador.className = "indicator ob1";
+    }
+    else if(imc >= 35 && imc <= 39.9){
+        interpretacion = "Obesidad Grado 2";
+        indicador.style.left = "50%";
+        indicador.className = "indicator ob2";
+    }
+    else if(imc >= 40){
+        interpretacion = "Obesidad Grado 3";
+        indicador.style.left = "75%";
+        indicador.className = "indicator ob3";
+    } else {
+        interpretacion = "IMC bajo (no entra en la escala mostrada)";
+        indicador.style.left = "0%";
+        indicador.className = "indicator normal";
+    }
+
+    document.getElementById("interpretacion").innerHTML = interpretacion;
+}
+</script>
+
+</body>
+</html>
